@@ -1,11 +1,13 @@
 ---
-title: "LKYHAY001_Assessment_One"
+title: "Homepage"
 ---
 
-## Quarto
+## Welcome
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+This site contains both code and answer output for the following activities:
+        
+- Practical 1
+- Day 3, questions 4 & 5
+- Practical 4
 
-```{r}
-1 + 1
-```
+

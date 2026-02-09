@@ -6,6 +6,7 @@ format: html
 # Question 1
 
 ```{r}
+#|echo: true
 DataSet1 <- airquality
 NullR <- c()
 for (r in 1:nrow(DataSet1)){
@@ -23,17 +24,20 @@ print(NullR)
 ## Tempreture
 
 ```{r}
+#|echo: true
 min(DataSet1$Temp); max(DataSet1$Temp); mean(DataSet1$Temp); sd(DataSet1$Temp)
 ```
 ## Ozone
 
 ```{r}
+#|echo: true
 CleanOz <- na.omit(DataSet1$Ozone)
 min(CleanOz); max(CleanOz); mean(CleanOz); sd(CleanOz)
 ```
 # Question 3
 
 ```{r}
+#|echo: true
 rm(list = ls())
 
 DatasetCars <- cars
@@ -49,6 +53,7 @@ print(b)
 ## Full Model
 
 ```{r}
+#|echo: true
 model1 <- lm(dist ~ speed, data = cars)
 summary(model1)
 ```
@@ -56,5 +61,6 @@ summary(model1)
 ## Coefficients
 
 ```{r}
+#|echo: true
 model1$coefficients
 ```

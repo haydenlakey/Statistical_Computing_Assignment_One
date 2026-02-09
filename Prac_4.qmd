@@ -5,6 +5,7 @@ format: html
 # Question 1
 
 ```{r}
+#|echo: true
 if (!requireNamespace("tidyverse", quietly = TRUE)) {
   install.packages("tidyverse")
 }
@@ -24,6 +25,7 @@ flights
 # Question 2
 
 ```{r}
+#|echo: true
 DistTable <- flights |> 
   filter(month == 1) |> 
   group_by(carrier) |> 
@@ -43,6 +45,7 @@ There is a NA value in SD value 7 as this indicates there are most likely multip
 # Question 4
 
 ```{r}
+#|echo: true
 depDtable <- flights |> 
   group_by(month, carrier) |> 
   summarise(meandepD = mean(dep_delay, na.rm = TRUE)) |> 
@@ -60,6 +63,7 @@ print(depDwide)
 # Question 5
 
 ```{r}
+#|echo: true
 flights |> 
   summarise(prop = mean(dep_delay > 0 & arr_delay <= 0, na.rm = TRUE))  #Mean is useful as it counts the number of times the condition is met and divides it by total population
 ```
@@ -68,6 +72,7 @@ flights |>
 
 ## 6.1
 ```{r}
+#|echo: true
 MultiRoute <- flights |> 
   group_by(origin, dest) |> 
   summarise(
@@ -82,6 +87,7 @@ print(MultiRoute)
 
 ## 6.2
 ```{r}
+#|echo: true
 MultipleFlights <- flights |> 
   semi_join(MultiRoute, by = c("origin", "dest"))
 
@@ -98,6 +104,7 @@ FinalAveArrD
 
 ## 6.3
 ```{r}
+#|echo: true
 colnames(FinalAveArrD)
 Best_WorstAir <- aveADelay |> #Pipeline finds best and worst delays on each route, respectively to each airline
   group_by(origin, dest) |>
@@ -116,6 +123,7 @@ Best_WorstAir |>
 
 ## 6.4
 ```{r}
+#|echo: true
 BiggestDiff <- Best_WorstAir |> 
   mutate(gap = worstdelay - bestDelay) |> 
   arrange(desc(gap)) |> 
@@ -131,6 +139,7 @@ There are many potential reasons for such a gap. Such as poor scheduling and log
 # Question 7
 Load in the code:
 ```{r}
+#|echo: true
 MainList <- structure(list(id = c("id_1", "id_2", "id_3", "id_4", "id_5", 
                       "id_6", "id_7", "id_8", "id_9", "id_10", "id_11", "id_12", "id_13", 
                       "id_14", "id_15", "id_16", "id_17", "id_18", "id_19", "id_20", 
@@ -232,11 +241,12 @@ MainList <- structure(list(id = c("id_1", "id_2", "id_3", "id_4", "id_5",
 
 Identify missing entries:
 ```{r}
+#|echo: true
 #Search for NA values
 MainList |> 
   summarise(across(everything(),~any(is.na(.)))) #Searches across all entries, returns TRUE if NA is found
  
-cols_with_nas <- MainList %>% #Strips back to only have names of coloumns that are labeled as 'TRUE' for having missing entries
+cols_with_nas <- MainList %>% #Strips back to only have names of columns that are labeled as 'TRUE' for having missing entries
   select(where(~ any(is.na(.)))) %>%
   names()
 
@@ -245,6 +255,7 @@ cols_with_nas
 
 Identify typos:
 ```{r}
+#|echo: true
 #Next search for typos
 MainList |> 
   summarise(across(where(is.character), ~list(unique(.)))) 

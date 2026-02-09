@@ -5,6 +5,7 @@ format: html
 
 ## Question 4
 ```{r}
+#|echo: true
 X <- seq(-2, 2, length.out = 100)  
 Y <- sin(X)
 
@@ -16,6 +17,7 @@ plot(X, Y, type = "l", col = "blue", lwd = 2,
 ## Question 5
 
 ```{r}
+#|echo: true
 set.seed(120)
 
 n <- 1000
