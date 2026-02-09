@@ -1,0 +1,21 @@
+project:
+  type: website
+  
+website: 
+  title: "My Quarto Site"
+  navbar: 
+    left: 
+      - href: index.qmd
+        text: Home
+      - href: Project_One.qmd
+        text: Prac 1
+      - href: Day_3_Q4Q5.qmd
+        text: Day 3 Qs
+      - href: Prac_4.qmd
+        text: Prac 4
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+

@@ -1,0 +1,49 @@
+---
+title: "Day 3: Questions 4 & 5"
+format: html
+---
+
+## Question 4
+```{r}
+X <- seq(-2, 2, length.out = 100)  
+Y <- sin(X)
+
+plot(X, Y, type = "l", col = "blue", lwd = 2,
+     main = "Plot of sin(X) from -2 to 2",
+     xlab = "X", ylab = "sin(X)")
+```
+
+## Question 5
+
+```{r}
+set.seed(120)
+
+n <- 1000
+B <- 1000   # simulations for envelope
+
+# Main Code
+
+x <- rt(n, df = 1) # t distribution with 1 degree of freedom
+x_sorted <- sort(x)
+
+sim_matrix <- matrix(NA, nrow = n, ncol = B) #Simulating Norm
+for (b in 1:B) {
+  sim_matrix[, b] <- sort(rnorm(n))
+}
+
+theoretical <- apply(sim_matrix, 1, median) #Quantiles
+lower <- apply(sim_matrix, 1, quantile, probs = 0.025)
+upper <- apply(sim_matrix, 1, quantile, probs = 0.975)
+
+plot(theoretical, x_sorted, # Plotting with Envelopes
+     xlab = "Theoretical Normal Quantiles",
+     ylab = "Sample Quantiles [t(1)]",
+     main = "QQ Plot vs Normal with 95% Bands",
+     ylim = c(-5, 5))
+
+lines(theoretical, lower, lty = 2, col = "red")
+lines(theoretical, upper, lty = 2, col = "red")
+
+abline(0, 1, col = "blue")
+```
+

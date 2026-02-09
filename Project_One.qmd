@@ -1,0 +1,60 @@
+---
+title: "Project One"
+format: html
+---
+
+# Question 1
+
+```{r}
+DataSet1 <- airquality
+NullR <- c()
+for (r in 1:nrow(DataSet1)){
+  for (col in 1:ncol(DataSet1)){
+    if(is.na(DataSet1[r, col])){
+      NullR <- c(NullR, r)
+    }
+  }
+}
+
+print(NullR)
+```
+
+# Question 2
+## Tempreture
+
+```{r}
+min(DataSet1$Temp); max(DataSet1$Temp); mean(DataSet1$Temp); sd(DataSet1$Temp)
+```
+## Ozone
+
+```{r}
+CleanOz <- na.omit(DataSet1$Ozone)
+min(CleanOz); max(CleanOz); mean(CleanOz); sd(CleanOz)
+```
+# Question 3
+
+```{r}
+rm(list = ls())
+
+DatasetCars <- cars
+Y <- DatasetCars$dist
+Speed <- DatasetCars$speed
+X <- cbind(1, Speed)
+b <- solve(t(X)%*%X) %*% t(X) %*% Y
+
+print(b)
+
+```
+# Question 4
+## Full Model
+
+```{r}
+model1 <- lm(dist ~ speed, data = cars)
+summary(model1)
+```
+
+## Coefficients
+
+```{r}
+model1$coefficients
+```
